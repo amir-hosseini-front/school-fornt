@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Vazirmatn Variable', Vazirmatn, Tahoma, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply overflow-x-hidden bg-slate-100 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @supports (overflow: clip) {
+    body {
+      overflow-x: clip;
+    }
+  }
+  button,
+  a,
+  select,
+  label {
+    touch-action: manipulation;
+  }
+  img,
+  video,
+  svg {
+    max-width: 100%;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-brand-600 dark:outline-brand-400;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium sm:min-h-0 transition-colors disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand-700 text-white hover:bg-brand-800 dark:bg-brand-500 dark:text-slate-950 dark:hover:bg-brand-400;
+  }
+  .btn-secondary {
+    @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+  }
+  .btn-ghost {
+    @apply text-slate-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800;
+  }
+  .btn-danger {
+    @apply text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50;
+  }
+  .btn-icon {
+    @apply inline-flex size-11 items-center justify-center rounded-lg sm:size-9;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base placeholder:text-slate-400 focus:border-brand-600 sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:focus:border-brand-400 dark:focus:ring-brand-400/30;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-red-600 dark:text-red-400;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300;
+  }
+  .badge-ok {
+    @apply bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300;
+  }
+  .badge-warn {
+    @apply bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300;
+  }
+  .badge-danger {
+    @apply bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset-inline-start: 0; top: 0; }
+  body { background: #fff; }
+}
+
+/* جدول‌ها روی گوشی به کارت‌های عمودی تبدیل می‌شوند (هر سلول با برچسب ستونش) */
+@media screen and (max-width: 639px) {
+  table.rtable {
+    min-width: 0 !important;
+  }
+  .rtable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .rtable,
+  .rtable tbody,
+  .rtable tfoot,
+  .rtable tr,
+  .rtable td {
+    display: block;
+    width: 100%;
+  }
+  .rtable tr {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgb(226 232 240);
+  }
+  .dark .rtable tr {
+    border-bottom-color: rgb(30 41 59);
+  }
+  .rtable tr:last-child {
+    border-bottom: 0;
+  }
+  .rtable td {
+    padding: 0.25rem 0 !important;
+    text-align: start !important;
+    overflow-wrap: anywhere;
+  }
+  .rtable td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.1rem;
+    font-size: 0.7rem;
+    line-height: 1rem;
+    color: rgb(100 116 139);
+  }
+  .rtable td[data-label='']::before,
+  .rtable td:not([data-label])::before {
+    display: none;
+  }
+  .rtable td:empty {
+    display: none;
+  }
+  .rtable td .flex.justify-end {
+    justify-content: flex-start;
+  }
+}

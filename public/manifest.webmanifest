@@ -1,0 +1,13 @@
+{
+  "name": "سامانه مدیریت مدرسه",
+  "short_name": "مدرسه",
+  "lang": "fa",
+  "dir": "rtl",
+  "display": "standalone",
+  "start_url": "/",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
